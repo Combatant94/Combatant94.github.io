@@ -231,6 +231,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .q-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 -8px;}
 
 @media (max-width:700px){ .hero .map{display:none;} }
+
+/* key numbers + next step */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px;}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg2);}
+.kpis b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);line-height:1.1;}
+.kpis span{display:block;font-size:.74rem;color:var(--muted);line-height:1.3;margin-top:4px;}
+dl.steps div.next{border-left:3px solid var(--amber);padding-left:10px;margin-left:-13px;}
+dl.steps div.next dt{color:var(--amber);}
+@media (max-width:900px){ .kpis b{font-size:1.05rem;} .kpis div{padding:8px 9px;} dl.steps div.next{margin-left:0;} }
 </style>
 </head>
 <body>
@@ -239,7 +248,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <div class="wrap">
     <a class="logo" href="#top">MN<span>.</span></a>
     <div class="nav-links">
-      <a class="hide-sm" href="#work">Work</a>
+      <a class="hide-sm" href="#work">Projects</a>
       <a class="hide-sm" href="#experience">Experience</a>
       <a class="hide-sm" href="#contact">Contact</a>
       <a class="btn btn-primary" href="Mohd_Nafees_CV.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -293,10 +302,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <span class="flag-badge">New · Retail operations</span>
       <h3>Retail Operations Analytics</h3>
       <p class="q">Where is a retailer losing money: empty shelves, food waste, overbuying clothes, or stores that don't pay their way?</p>
+      <div class="kpis"><div><b>£80K</b><span>sales lost to empty shelves</span></div><div><b>72%</b><span>of food waste from 3 products</span></div><div><b>16%</b><span>more accurate forecast</span></div></div>
       <dl class="steps">
-        <div><dt>What I did</dt><dd>I built a realistic dataset for <b>6 stores selling food and clothing</b> (synthetic, not real company data) around four questions a retail analytics lead told me matter most. I cleaned it in Python, fixing <b>520 blanks, 345 negative units and 67 rows where units were typed 100 times too big</b>, loaded it into MySQL, answered each question in SQL, tested forecasts and built a Power BI dashboard.</dd></div>
-        <div><dt>What I found</dt><dd>Empty shelves cost about <b>£80K in sales</b>. At the worst store, products were out of stock on <b>6.4% of product-days</b>, because its forecast ran <b>12% too low</b>. Three products that last one day caused <b>72% of food waste</b>. A simple "same weekday, last 4 weeks" forecast was about <b>16% more accurate</b> than the store's own.</dd></div>
-        <div><dt>What I'd do</dt><dd>Start with that simpler forecast for sandwiches at the worst store, order less of the three one-day lines, and look at the one loss-making store's fixed costs.</dd></div>
+        <div><dt>What I did</dt><dd>I built data for <b>6 stores selling food and clothing</b> (synthetic, not real company data) around four questions a retail analytics lead said matter most. I cleaned it in Python, fixing 520 blanks, 345 negative units and 67 rows typed 100 times too big, then stored it in MySQL, answered each question in SQL and built a Power BI dashboard.</dd></div>
+        <div><dt>What I found</dt><dd>The worst store was out of stock on <b>6.4% of product-days</b> because its forecast ran <b>12% too low</b>. Three products that only last one day made up <b>72% of food waste</b>. One store loses money because its fixed costs are too high for its sales.</dd></div>
+        <div class="next"><dt>What I'd do</dt><dd><b>1.</b> Move sandwiches at the worst store to a "same weekday, last 4 weeks" forecast. <b>2.</b> Order less of the three one-day lines. <b>3.</b> Review the loss-making store's fixed costs, or find the 13% more sales it needs to break even.</dd></div>
       </dl>
       <div class="skills"><span>Python</span><span>MySQL</span><span>SQL</span><span>Power BI</span><span>Forecasting</span><span>Data cleaning</span></div>
       <div class="links">
@@ -311,10 +321,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <span class="flag-badge">New · Food retail</span>
       <h3>UK Food Price Tracker, 2021–2026</h3>
       <p class="q">Which foods really drove the UK's food price rise, and what does it mean for a food retailer?</p>
+      <div class="kpis"><div><b>+40%</b><span>food prices since 2021</span></div><div><b>6.9 pts</b><span>of the 19.2% peak came from dairy and bread</span></div><div><b>33.4%</b><span>my estimate, vs 34.4% official</span></div></div>
       <dl class="steps">
-        <div><dt>What I did</dt><dd>Used ONS price indices for every food category plus <b>75,000+ shop-level prices</b>. I weighted each category by how much people actually spend on it, and compared the <b>same product in the same shop</b> in 2021 and 2025 (21,766 matches).</dd></div>
-        <div><dt>What I found</dt><dd>Food is up <b>40% since 2021</b>. Oils and fats rose the most (+70%) but barely moved the bill; <b>dairy and bread drove it</b>. My like-for-like estimate (<b>33.4%</b>) lands next to the official ONS figure (<b>34.4%</b>).</dd></div>
-        <div><dt>What I'd do</dt><dd>Keep <b>milk, cheese, eggs and bread sharply priced</b>, because those are the prices shoppers judge value by. If costs must be passed on, do it on smaller-spend lines. With inflation now down to 1.3%, talk about value and quality, not price.</dd></div>
+        <div><dt>What I did</dt><dd>I used ONS price indices for every food category plus <b>75,000+ shop-level prices</b>. I weighted each category by how much people actually spend on it, and compared the <b>same product in the same shop</b> in 2021 and 2025 (21,766 matches).</dd></div>
+        <div><dt>What I found</dt><dd>Oils and fats rose the most (+70%) but barely moved the bill. <b>Milk, cheese, eggs and bread drove it.</b> Food inflation is now 1.3%, below prices overall.</dd></div>
+        <div class="next"><dt>What I'd do</dt><dd>Keep <b>milk, cheese, eggs and bread sharply priced</b>, because those are the prices shoppers judge value by. If costs have to be passed on, do it on smaller-spend lines. Now that inflation has eased, talk about value and quality, not price.</dd></div>
       </dl>
       <div class="skills"><span>Python</span><span>SQL</span><span>Weighted analysis</span><span>ONS data</span><span>Retail pricing</span></div>
       <div class="links">
@@ -329,10 +340,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <span class="flag-badge">Flagship</span>
       <h3>UK Business Distress Monitor</h3>
       <p class="q">Which industries are really struggling, not just the ones with the most closures?</p>
+      <div class="kpis"><div><b>272/272</b><span>industry totals matched to official figures</span></div><div><b>1st</b><span>pubs and bars on risk, but 7th by count</span></div><div><b>3×</b><span>rise in care home insolvency rate since 2019</span></div></div>
       <dl class="steps">
-        <div><dt>What I did</dt><dd>I took every company insolvency in England and Wales from 2016 to 2026, <b>220,650 records</b>, and loaded them into a MySQL database. Before any analysis, I checked my totals against the government's published figures. <b>All 44 months and all 272 industries matched exactly.</b> Then I compared each industry's insolvencies with how many businesses it has, so big industries don't look worse just for being big.</dd></div>
-        <div><dt>What I found</dt><dd>Restaurants have the most insolvencies, but <b>pubs and bars are the riskiest</b>: 7th by count, 1st once you adjust for size. Residential care is the one to watch, with its rate <b>more than tripling since 2019</b>. And when I tried forecasting the next three months, <b>a simple 12-month average beat three machine-learning models.</b></dd></div>
-        <div><dt>So what</dt><dd>A lender or supplier should watch <b>pubs, bars and care homes</b> more closely than restaurants, and can use the simple 12-month average as an early warning. The key findings are now shown at the top of the dashboard.</dd></div>
+        <div><dt>What I did</dt><dd>I loaded every company insolvency in England and Wales from 2016 to 2026, <b>220,650 records</b>, into MySQL. Before any analysis I checked my totals against the government's published figures: <b>all 44 months and all 272 industries matched.</b> Then I compared each industry's insolvencies with how many businesses it has.</dd></div>
+        <div><dt>What I found</dt><dd>Restaurants have the most insolvencies, but <b>pubs and bars are the riskiest</b> once you allow for size. Residential care's rate <b>more than tripled</b> since 2019. And for forecasting, <b>a simple 12-month average beat three machine-learning models.</b></dd></div>
+        <div class="next"><dt>What I'd do</dt><dd>Lenders and suppliers should watch <b>pubs, bars and care homes</b> more closely than restaurants, and use the simple 12-month average as an early warning. These findings now sit at the top of the live dashboard.</dd></div>
       </dl>
       <div class="skills"><span>SQL</span><span>MySQL</span><span>Python</span><span>Forecasting</span><span>ONS data</span></div>
       <div class="links">
@@ -347,10 +359,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <span class="tag">Online retail</span>
       <h3>UK Retail Sales &amp; Online Growth, 1988–2025</h3>
       <p class="q">How has UK shopping changed in 35 years, and where is the growth coming from?</p>
+      <div class="kpis"><div><b>27.9%</b><span>of UK retail sales now online, from under 5%</span></div><div><b>≈30%</b><span>of the year's sales come in Q4</span></div><div><b>904</b><span>months of ONS data, 1988–2025</span></div></div>
       <dl class="steps">
-        <div><dt>What I did</dt><dd>I cleaned <b>35+ years of official ONS retail sales</b> (904 months), separated normal seasonal ups and downs from real long-term change, tested whether sales really rose after 2010, and forecast 2025–2027. Built in Python, SQL and Power BI.</dd></div>
-        <div><dt>What I found</dt><dd>Online grew from <b>under 5% to 27.9% of all retail sales</b> by 2025 (ONS), and it moves on its own, separately from store sales. <b>Q4 brings about 30% of the year's sales</b>, so Christmas planning decides the year.</dd></div>
-        <div><dt>What I'd do</dt><dd>Plan Christmas stock and campaigns by early Q3, and track store and online sales together, because customers use both.</dd></div>
+        <div><dt>What I did</dt><dd>I cleaned <b>35+ years of official ONS retail sales</b>, separated normal seasonal ups and downs from real long-term change, tested whether sales really rose after 2010, and forecast 2025–2027. Built in Python, SQL and Power BI.</dd></div>
+        <div><dt>What I found</dt><dd>Online grew from <b>under 5% to 27.9% of all retail sales</b> by 2025 (ONS) and moves on its own, separately from store sales. <b>Q4 brings about 30% of the year's sales</b>, so Christmas planning decides the year.</dd></div>
+        <div class="next"><dt>What I'd do</dt><dd>Plan Christmas stock and campaigns by early Q3, and report store and online sales side by side, because customers use both.</dd></div>
       </dl>
       <div class="skills"><span>Python</span><span>SQL</span><span>Power BI</span><span>Forecasting</span><span>ONS data</span></div>
       <div class="links">
@@ -365,9 +378,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <span class="tag">Healthcare</span>
       <h3>NHS Waiting Times</h3>
       <p class="q">Where are NHS waiting lists under the most pressure?</p>
+      <div class="kpis"><div><b>77M+</b><span>raw rows processed</span></div><div><b>477</b><span>hospital trusts in Power BI</span></div><div><b>12 of 104</b><span>labels my first rule caught</span></div></div>
       <dl class="steps">
-        <div><dt>What I did</dt><dd>NHS England publishes waiting-time data as huge monthly files: <b>over 77 million rows</b> for April to July 2025. I cleaned and summarised them in Python, built the database in SQL Server, and made a <b>Power BI dashboard covering 477 hospital trusts</b>.</dd></div>
-        <div><dt>What I caught</dt><dd>When I first ran the numbers, <b>77.8% of patients</b> ended up in an "Other" group. That didn't look right, so I checked my grouping rule against all <b>104 waiting-time labels</b> in the data. It only recognised 12 of them. The problem was my rule, not the NHS data, and I caught it before reporting anything.</dd></div>
+        <div><dt>What I did</dt><dd>NHS England publishes waiting times as huge monthly files: <b>over 77 million rows</b> for April to July 2025. I cleaned and summarised them in Python, built the database in SQL Server and made a <b>Power BI dashboard covering 477 hospital trusts</b>.</dd></div>
+        <div><dt>What I found</dt><dd><b>77.8% of patients</b> landed in an "Other" group. That didn't look right, so I tested my grouping rule against all <b>104 waiting-time labels</b> in the data. It only caught 12. The problem was my rule, not the NHS data, so I flagged it instead of reporting a wrong "on target" figure.</dd></div>
+        <div class="next"><dt>What I'd do</dt><dd>Rewrite the rule as a proper range check on weeks, re-run it, and only then report against the 18-week target. Until then, the dashboard explains the gap clearly.</dd></div>
       </dl>
       <div class="skills"><span>Python</span><span>SQL Server</span><span>Power BI</span><span>Data checks</span></div>
       <div class="links">
@@ -382,9 +397,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <span class="tag">Property</span>
       <h3>London House Price Predictor</h3>
       <p class="q">How much does the postcode alone change a London house price?</p>
+      <div class="kpis"><div><b>84%</b><span>of price variation explained on unseen sales</span></div><div><b>3.5×</b><span>same flat, EC3A vs N18</span></div><div><b>157,603</b><span>London sales used</span></div></div>
       <dl class="steps">
         <div><dt>What I did</dt><dd>I used <b>157,603 London property sales</b>, added useful details like distance to the centre and room sizes, and tested four types of regression model. Then I turned the best one into a simple tool: enter a property's details and it estimates the price.</dd></div>
         <div><dt>What I found</dt><dd>The model explains about <b>84% of the variation in prices</b> on sales it had never seen. Keeping everything else the same, the same flat is predicted to cost about <b>3.5 times more</b> in EC3A (the City) than in N18 (Edmonton).</dd></div>
+        <div class="next"><dt>What I'd do</dt><dd>Use it as a quick first estimate, not a valuation, because the typical error is about £159,000. Next, I'd add 2025 sales and check whether it still holds up.</dd></div>
       </dl>
       <div class="skills"><span>Python</span><span>Regression</span><span>scikit-learn</span></div>
       <div class="links">
