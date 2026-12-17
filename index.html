@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohd Nafees — Data Analyst | SQL · Excel · Power BI · Python</title>
-<meta name="description" content="Mohd Nafees, data analyst open to roles across the UK. Projects on UK food prices, insolvencies, NHS waiting times and property. Validated, reproducible analysis of UK insolvency, NHS, retail, property and economic data using SQL, Excel, Power BI and Python.">
+<meta name="description" content="Mohd Nafees, data analyst open to roles across the UK. Projects on retail operations, UK food prices, insolvencies, NHS waiting times and property. Validated, reproducible analysis of UK insolvency, NHS, retail, property and economic data using SQL, Excel, Power BI and Python.">
 <meta property="og:title" content="Mohd Nafees — Data Analyst">
 <meta property="og:description" content="Real UK data, checked before it is trusted: SQL, Excel, Power BI and Python projects with live dashboards.">
 <meta name="theme-color" content="#08121C">
@@ -282,8 +282,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 <section class="block" id="work">
   <p class="kicker">Selected work</p>
-  <h2>Projects I've built from real public data.</h2>
-  <p class="section-sub">Each one starts with a simple question. Four have live dashboards you can click and explore, and every project links to the full code.</p>
+  <h2>Projects I've built, mostly from real public data.</h2>
+  <p class="section-sub">Each one starts with a simple question and ends with what I'd recommend. Four have live dashboards you can click and explore, and every project links to the full code.</p>
+
+  <article class="proj flag">
+    <div class="viz"><svg viewBox="0 0 470 280" role="img" aria-label="Forecast test: average error in units per day for four methods. Same weekday over the last 4 weeks had the lowest error, 4.57, about 16% better than the store forecast at 5.42"><text x="175" y="22" class="c-head">avg error, units per day</text><text x="165" y="61" class="c-lab hl-b" text-anchor="end">Same weekday, last 4 wks</text><rect x="175" y="48" width="113.9" height="18" rx="3" class="hl-b-fill"/><text x="294.9" y="61" class="c-val">4.57</text><text x="165" y="107" class="c-lab" text-anchor="end">Current store forecast</text><rect x="175" y="94" width="135.1" height="18" rx="3" class="n-bar1"/><text x="316.1" y="107" class="c-val">5.42</text><text x="165" y="153" class="c-lab" text-anchor="end">Same day last week</text><rect x="175" y="140" width="146.3" height="18" rx="3" class="n-bar1"/><text x="327.3" y="153" class="c-val">5.87</text><text x="165" y="199" class="c-lab" text-anchor="end">7-day moving average</text><rect x="175" y="186" width="230.0" height="18" rx="3" class="n-bar1"/><text x="411.0" y="199" class="c-val">9.23</text><text x="175" y="248" class="c-lab hl-b">≈16% more accurate than the store forecast</text></svg><span class="viz-note">Synthetic data · one sandwich, one store, Jul–Sep</span></div>
+    <div class="body">
+      <span class="flag-badge">New · Retail operations</span>
+      <h3>Retail Operations Analytics</h3>
+      <p class="q">Where is a retailer losing money: empty shelves, food waste, overbuying clothes, or stores that don't pay their way?</p>
+      <dl class="steps">
+        <div><dt>What I did</dt><dd>I built a realistic dataset for <b>6 stores selling food and clothing</b> (synthetic, not real company data) around four questions a retail analytics lead told me matter most. I cleaned it in Python, fixing <b>520 blanks, 345 negative units and 67 rows where units were typed 100 times too big</b>, loaded it into MySQL, answered each question in SQL, tested forecasts and built a Power BI dashboard.</dd></div>
+        <div><dt>What I found</dt><dd>Empty shelves cost about <b>£80K in sales</b>. At the worst store, products were out of stock on <b>6.4% of product-days</b>, because its forecast ran <b>12% too low</b>. Three products that last one day caused <b>72% of food waste</b>. A simple "same weekday, last 4 weeks" forecast was about <b>16% more accurate</b> than the store's own.</dd></div>
+        <div><dt>What I'd do</dt><dd>Start with that simpler forecast for sandwiches at the worst store, order less of the three one-day lines, and look at the one loss-making store's fixed costs.</dd></div>
+      </dl>
+      <div class="skills"><span>Python</span><span>MySQL</span><span>SQL</span><span>Power BI</span><span>Forecasting</span><span>Data cleaning</span></div>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/Combatant94/retail-operations-analytics/blob/main/Retail_Operations_Analysis.pdf" target="_blank" rel="noopener">Read the report ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Combatant94/retail-operations-analytics" target="_blank" rel="noopener">Code &amp; write-up ↗</a>
+      </div>
+    </div>
+  </article>
 
   <article class="proj flag">
     <div class="viz"><svg viewBox="0 0 470 280" role="img" aria-label="Price rise since 2021 compared with contribution to the 2023 food inflation peak, by category"><text x="150" y="20" class="c-head">rise since 2021</text><text x="335" y="20" class="c-head">share of the peak</text><text x="140" y="56" class="c-lab" text-anchor="end">Oils & fats</text><rect x="150" y="42" width="114.5" height="18" rx="3" class="hl-b-fill"/><text x="269.5" y="55" class="c-val">+70%</text><rect x="335" y="42" width="22.7" height="18" rx="3" class="n-bar2"/><text x="362.7" y="55" class="c-val">0.9</text><text x="140" y="102" class="c-lab" text-anchor="end">Dairy & eggs</text><rect x="150" y="88" width="78.5" height="18" rx="3" class="n-bar1"/><text x="233.5" y="101" class="c-val">+48%</text><rect x="335" y="88" width="92.1" height="18" rx="3" class="hl-a-fill"/><text x="432.1" y="101" class="c-val">3.5</text><text x="140" y="148" class="c-lab" text-anchor="end">Bread & cereals</text><rect x="150" y="134" width="61.3" height="18" rx="3" class="n-bar1"/><text x="216.3" y="147" class="c-val">+37%</text><rect x="335" y="134" width="90.2" height="18" rx="3" class="hl-a-fill"/><text x="430.2" y="147" class="c-val">3.4</text><text x="140" y="194" class="c-lab" text-anchor="end">Meat</text><rect x="150" y="180" width="60.5" height="18" rx="3" class="n-bar1"/><text x="215.5" y="193" class="c-val">+37%</text><rect x="335" y="180" width="77.6" height="18" rx="3" class="n-bar2"/><text x="417.6" y="193" class="c-val">2.9</text><text x="140" y="240" class="c-lab" text-anchor="end">Coffee & tea</text><rect x="150" y="226" width="74.9" height="18" rx="3" class="n-bar1"/><text x="229.9" y="239" class="c-val">+46%</text><rect x="335" y="226" width="11.3" height="18" rx="3" class="n-bar2"/><text x="351.3" y="239" class="c-val">0.4</text></svg><span class="viz-note">Real data · ONS · peak = March 2023, 19.2%</span></div>
@@ -294,6 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <dl class="steps">
         <div><dt>What I did</dt><dd>Used ONS price indices for every food category plus <b>75,000+ shop-level prices</b>. I weighted each category by how much people actually spend on it, and compared the <b>same product in the same shop</b> in 2021 and 2025 (21,766 matches).</dd></div>
         <div><dt>What I found</dt><dd>Food is up <b>40% since 2021</b>. Oils and fats rose the most (+70%) but barely moved the bill; <b>dairy and bread drove it</b>. My like-for-like estimate (<b>33.4%</b>) lands next to the official ONS figure (<b>34.4%</b>).</dd></div>
+        <div><dt>What I'd do</dt><dd>Keep <b>milk, cheese, eggs and bread sharply priced</b>, because those are the prices shoppers judge value by. If costs must be passed on, do it on smaller-spend lines. With inflation now down to 1.3%, talk about value and quality, not price.</dd></div>
       </dl>
       <div class="skills"><span>Python</span><span>SQL</span><span>Weighted analysis</span><span>ONS data</span><span>Retail pricing</span></div>
       <div class="links">
@@ -312,6 +332,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <dl class="steps">
         <div><dt>What I did</dt><dd>I took every company insolvency in England and Wales from 2016 to 2026, <b>220,650 records</b>, and loaded them into a MySQL database. Before any analysis, I checked my totals against the government's published figures. <b>All 44 months and all 272 industries matched exactly.</b> Then I compared each industry's insolvencies with how many businesses it has, so big industries don't look worse just for being big.</dd></div>
         <div><dt>What I found</dt><dd>Restaurants have the most insolvencies, but <b>pubs and bars are the riskiest</b>: 7th by count, 1st once you adjust for size. Residential care is the one to watch, with its rate <b>more than tripling since 2019</b>. And when I tried forecasting the next three months, <b>a simple 12-month average beat three machine-learning models.</b></dd></div>
+        <div><dt>So what</dt><dd>A lender or supplier should watch <b>pubs, bars and care homes</b> more closely than restaurants, and can use the simple 12-month average as an early warning. The key findings are now shown at the top of the dashboard.</dd></div>
       </dl>
       <div class="skills"><span>SQL</span><span>MySQL</span><span>Python</span><span>Forecasting</span><span>ONS data</span></div>
       <div class="links">
